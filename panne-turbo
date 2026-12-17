@@ -1,0 +1,11 @@
+#!/bin/bash
+echo "========================================="
+echo "   ACTIVANDO MODO TURBO: THE PANNE GAMER "
+echo "========================================="
+sudo sync
+echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null
+echo "[OK] Memoria RAM y cache limpiadas."
+gamemoded -s
+echo "[OK] Sistema optimizado al maximo. ¡A jugar!"
+
+

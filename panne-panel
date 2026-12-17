@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+import os, time, psutil
+while True:
+    print("\033[H\033[J", end="")
+    print("\033[96m==========================================\033[0m")
+    print("\033[95m    PANEL DE CONTROL: THE PANNE GAMER OS  \033[0m")
+    print("\033[96m==========================================\033[0m")
+    print("1) Activar Modo Turbo (Limpiar RAM y Cache)")
+    print("2) Lanzar Modo Consola (Steam + Gamescope)")
+    print("3) Limpiar paquetes basura del sistema")
+    print("4) Ver ficha tecnica (Fastfetch)")
+    print("5) Monitor de CPU y RAM en tiempo real")
+    print("6) Salir")
+    op = input("\nElige una opcion [1-6]: ")
+    if op == "1":
+        os.system("panne-turbo")
+        input("\nPresiona Enter para continuar...")
+    elif op == "2":
+        os.system("panne-consola")
+    elif op == "3":
+        os.system("sudo pacman -Sc --noconfirm && echo Cache limpiada!")
+        input("\nPresiona Enter para continuar...")
+    elif op == "4":
+        os.system("fastfetch")
+        input("\nPresiona Enter para continuar...")
+    elif op == "5":
+        try:
+            while True:
+                print("\033[H\033[J", end="")
+                cpu = psutil.cpu_percent(interval=0.5)
+                ram = psutil.virtual_memory()
+                print("\033[96m=== MONITOR EN VIVO (Presiona Ctrl+C para volver) ===\033[0m\n")
+                print(f"Uso de CPU:  [{cpu}%]")
+                print(f"Uso de RAM:  [{ram.percent}%] ({ram.used // (1024**2)} MB / {ram.total // (1024**2)} MB)")
+                time.sleep(0.5)
+        except KeyboardInterrupt:
+            pass
+    elif op == "6":
+        break

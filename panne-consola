@@ -1,0 +1,3 @@
+#!/bin/bash
+panne-turbo
+gamescope -f -w 1280 -h 800 -- gamemoderun steam -tenfoot

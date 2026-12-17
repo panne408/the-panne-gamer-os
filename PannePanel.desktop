@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Panne Control Panel
+Comment=Panel de Control Gamer
+Exec=konsole -e panne-panel
+Icon=utilities-terminal
+Terminal=false
+Type=Application
